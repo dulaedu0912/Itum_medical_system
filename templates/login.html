@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>ITUM Medical Centre</h1>
+        <h2>Sign In</h2>
+
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <div class="form-group">
+                <label for="university_id">University ID</label>
+                <input type="text" id="university_id" name="university_id"
+                       placeholder="e.g. 200001A" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label>
+                    <input type="checkbox" name="remember" value="1">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <p class="auth-link">
+            Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a>
+        </p>
+
+        <div class="demo-credentials">
+            <h3>Demo Credentials</h3>
+            <table>
+                <tr><td>Student</td><td>200001A</td><td>password123</td></tr>
+                <tr><td>Doctor</td><td>DOC001</td><td>password123</td></tr>
+                <tr><td>Staff</td><td>STAFF001</td><td>password123</td></tr>
+                <tr><td>Admin</td><td>ADMIN001</td><td>password123</td></tr>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

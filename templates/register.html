@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h1>ITUM Medical Centre</h1>
+        <h2>Register</h2>
+
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <div class="form-group">
+                <label for="university_id">University ID *</label>
+                <input type="text" id="university_id" name="university_id"
+                       value="{{ form_data.university_id if form_data else '' }}"
+                       placeholder="e.g. 200001A" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="full_name">Full Name *</label>
+                <input type="text" id="full_name" name="full_name"
+                       value="{{ form_data.full_name if form_data else '' }}"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email"
+                       value="{{ form_data.email if form_data else '' }}"
+                       placeholder="your.email@student.itum.lk" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password">Password *</label>
+                    <input type="password" id="password" name="password"
+                           placeholder="Min 8 characters" required minlength="8">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password"
+                           placeholder="Re-enter password" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department *</label>
+                <input type="text" id="department" name="department"
+                       value="{{ form_data.department if form_data else '' }}"
+                       placeholder="e.g. Computer Science" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone"
+                           value="{{ form_data.phone if form_data else '' }}"
+                           placeholder="0771234567">
+                </div>
+                <div class="form-group">
+                    <label for="date_of_birth">Date of Birth</label>
+                    <input type="date" id="date_of_birth" name="date_of_birth"
+                           value="{{ form_data.date_of_birth if form_data else '' }}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender">
+                    <option value="">-- Select --</option>
+                    <option value="male" {{ 'selected' if form_data and form_data.gender == 'male' else '' }}>Male</option>
+                    <option value="female" {{ 'selected' if form_data and form_data.gender == 'female' else '' }}>Female</option>
+                    <option value="other" {{ 'selected' if form_data and form_data.gender == 'other' else '' }}>Other</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+
+        <p class="auth-link">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Sign in here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
